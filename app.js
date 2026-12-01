@@ -23,31 +23,39 @@ function posterUrl(path, size) {
 }
 
 //입력
-const renderCards = (list) => {
+function renderCards(list) {
     const board = document.querySelector(".board");
     board.innerHTML = "";
     for (const m of list) {
         const card = document.createElement("article");
         card.className = "card";
-        card.setAttribute("data-type", m.type);
-        card.setAttribute("data-title", m.title);
         if (m.rating >= 8) {
             card.classList.add("hot");
         }
+        card.setAttribute("data-type", m.type);
+        card.setAttribute("data-title", m.title);
+        let poster = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
         if (m.poster === null) {
             card.classList.add("no-poster");
+            poster = `<div class="poster-fallback">${m.title[0]}</div>`;
+        }
+        let heart = "like";
+        if (liked.includes(m.title)) {
+            heart = "like liked";
+        }
+        let rank = "";
+        if (m.type === "boxoffice") {
+            rank = `<span class="rank">${m.rank}</span>`;
         }
         card.innerHTML = `
-      ${m.poster === null
-                ? `<div class="poster-fallback">${m.title[0]}</div>`
-                : `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`}
-      <span class="badge">${m.rating}</span>
-      ${m.type === "boxoffice" ? `<span class="rank">${m.rank}</span>` : ""}
-      <div class="info">
-        <h3>${m.title}</h3>
-        <p class="year">${m.year}</p>
-        <button class="${liked.includes(m.title) ? "like liked" : "like"}" type="button">♥</button>
-      </div>`;
+            ${poster}
+            <span class="badge">${m.rating}</span>
+            ${rank}
+            <div class="info">
+                <h3>${m.title}</h3>
+                <p class="year">${m.year}</p>
+                <button class="${heart}" type="button">♥</button>
+            </div>`;
         board.appendChild(card);
         document.querySelector("#count").textContent = list.length + "편";
     }
