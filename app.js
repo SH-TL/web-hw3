@@ -1,5 +1,5 @@
 const dialog = document.getElementById("detail");
-ㅇ
+
 //입력
 function sortBy(list, key, desc) {
     const sign = desc ? -1 : 1;
